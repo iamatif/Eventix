@@ -1,0 +1,166 @@
+/* --- Root Variables & Reset --- */
+:root {
+    --primary-maroon: #70011b; /* As per your screenshot Register button */
+    --accent-gold: #ffc107;
+    --dark-overlay: rgba(0, 0, 0, 0.75);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-blur: blur(12px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+}
+
+/* --- Navigation Styling --- */
+.eventix-header {
+    background: var(--dark-overlay);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 0;
+}
+
+/* Logo Area */
+.logo-icon {
+    height: 32px;
+    filter: brightness(0) invert(1); /* Makes image white if it's dark */
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-transform: lowercase;
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 400;
+    font-size: 0.95rem;
+    margin: 0 10px;
+    transition: var(--transition);
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary-maroon) !important;
+}
+
+/* Mega Menu Support */
+.has-megamenu {
+    position: static;
+}
+
+.megamenu {
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.98) !important;
+    margin-top: 0 !important;
+}
+
+.megamenu-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.megamenu-list li a {
+    color: #aaa;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.megamenu-list li a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.mega-promo-box {
+    background: var(--primary-maroon);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Right Side Buttons */
+.btn-login {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+.btn-register {
+    background-color: var(--primary-maroon) !important;
+    border: none;
+    color: white !important;
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-register:hover {
+    background-color: #550114 !important;
+    transform: translateY(-2px);
+}
+
+/* Language Switcher */
+.lang-link {
+    font-size: 0.9rem;
+}
+
+.flag-icon {
+    width: 18px;
+    border-radius: 2px;
+}
+
+.dropdown-dark {
+    background: #111 !important;
+    color: #fff;
+}
+
+.dropdown-dark .dropdown-item {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.dropdown-dark .dropdown-item:hover {
+    background: var(--primary-maroon);
+    color: #fff;
+}
+
+/* Responsive Fixes */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #000;
+        padding: 20px;
+        margin-top: 15px;
+        border-radius: 15px;
+    }
+    .border-start {
+        border-start: none !important;
+        margin-top: 10px;
+    }
+}
