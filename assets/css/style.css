@@ -87,6 +87,23 @@ select option {
     margin-top: 200px;
 }
 
+.justify-left{
+    justify-content: flex-start !important;
+}
+
+/* --- Text Animation Initial State --- */
+.hero-title, .hero-subtitle, 
+.section-title, .section-subtitle,
+.card-title, .card-text, .occ-title, 
+.feat-title, .feat-desc,
+.vendor-name, .vendor-desc,
+.cta-title, .cta-subtitle,
+.footer-heading, .footer-tagline, .footer-links li, .copyright-text {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
 @media(max-width:445px){
     .d-sm-none {
         display: none;
@@ -94,6 +111,10 @@ select option {
     .py-100{
         padding: 60px 0px;
     }
+    .px-80{
+        padding: 0px 30px !important;
+    }
+
 
 }
 

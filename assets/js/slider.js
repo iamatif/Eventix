@@ -1,199 +1,129 @@
-// Hero Banner Partner Slider
 document.addEventListener("DOMContentLoaded", function() {
     
-    // Partner Logo Slider Initialization
+    // --- 1. PARTNER LOGO TICKER (Infinite Smooth Flow) ---
     const partnerSwiper = new Swiper('.partner-slider', {
         slidesPerView: 2,      
-        spaceBetween: 30,      // Gap
+        spaceBetween: 30,
         loop: true,            
-        speed: 4000,           
+        speed: 4000, 
+        allowTouchMove: false, 
         autoplay: {
-            delay: 0,          // 0 delay for continuous motion
+            delay: 0,
             disableOnInteraction: false,
         },
         breakpoints: {
-            
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 40,
-            },
-            
-            1024: {
-                slidesPerView: 5,
-                spaceBetween: 50,
-            },
-        },
-        
-        allowTouchMove: false, 
+            768: { slidesPerView: 3, spaceBetween: 40 },
+            1024: { slidesPerView: 5, spaceBetween: 50 },
+        }
     });
-});
 
+    // --- 2. FEATURED VENDORS SLIDER (Fixed Alignment) ---
+    const vendorSwiper = new Swiper('.vendors-swiper', {
+        slidesPerView: 1.2,
+        spaceBetween: 20,
+        loop: true,
+        centeredSlides: true, 
+        autoplay: { delay: 3000, disableOnInteraction: false },
+        navigation: {
+            nextEl: '.vendor-next',
+            prevEl: '.vendor-prev',
+        },
+        breakpoints: {
+            576: { slidesPerView: 1.5 },
+            768: { slidesPerView: 2.2 },
+            1024: {
+                slidesPerView: 3,      
+                spaceBetween: 30,
+                centeredSlides: false, // Desktop par left-aligned
+            }
+        }
+    });
 
-// Right Service Section
+    // --- 3. RESPONSIVE SLIDERS LOGIC (Service, Why Choose, Locations) ---
+    let serviceSwiper, chooseSwiper, locationSwiper;
 
-document.addEventListener("DOMContentLoaded", function() {
-    let serviceSwiper;
+    function handleResponsiveSliders() {
+        const width = window.innerWidth;
 
-    function initServiceSlider() {
-        if (window.innerWidth < 1024) {
-            // Mobile & Tab par Centered Slider
+        // A. Service Slider (< 1024)
+        if (width < 1024) {
             if (!serviceSwiper) {
                 serviceSwiper = new Swiper('.service-swiper', {
-                    slidesPerView: 1.5,      // Side wali slides aadhi dikhengi
-                    centeredSlides: true,    // Active slide center mein rahegi
-                    loop: true,              // Infinite loop
+                    slidesPerView: 1.5,
+                    centeredSlides: true,
+                    loop: true,
                     spaceBetween: 0,
-                    autoplay: {
-                        delay: 3000,
-                        disableOnInteraction: false,
-                    },
-                    pagination: {
-                        el: '.swiper-pagination',
-                        clickable: true,
-                        dynamicBullets: false,
-                    },
+                    pagination: { el: '.swiper-pagination', clickable: true },
                     breakpoints: {
-                        576: { slidesPerView: 2.5 }, // Tablets par thodi zyada slides
+                        576: { slidesPerView: 2.5 },
                         768: { slidesPerView: 3.5 }
                     }
                 });
             }
-        } else {
-            // Desktop par Grid mode (Slider Destroy)
-            if (serviceSwiper) {
-                serviceSwiper.destroy(true, true);
-                serviceSwiper = null;
-            }
+        } else if (serviceSwiper) {
+            serviceSwiper.destroy(true, true);
+            serviceSwiper = null;
         }
-    }
 
-    initServiceSlider();
-    window.addEventListener('resize', initServiceSlider);
-});
-
-
-
-// WHy Choose Area
-document.addEventListener("DOMContentLoaded", function() {
-    let chooseSwiper;
-
-    function handleChooseLayout() {
-        if (window.innerWidth < 1024) {
+        // B. Why Choose Slider (< 1024)
+        if (width < 1024) {
             if (!chooseSwiper) {
                 chooseSwiper = new Swiper('.choose-swiper', {
                     slidesPerView: 1.3,
                     centeredSlides: true,
                     spaceBetween: 20,
                     loop: true,
-                    autoplay: {
-                        delay: 3000,
-                        disableOnInteraction: false,
-                    },
-                    pagination: {
-                        el: '.swiper-pagination',
-                        clickable: true,
-                    },
+                    pagination: { el: '.swiper-pagination', clickable: true },
                     breakpoints: {
                         600: { slidesPerView: 2.2 },
                         768: { slidesPerView: 2.5 }
                     }
                 });
             }
-        } else {
-            if (chooseSwiper) {
-                chooseSwiper.destroy(true, true);
-                chooseSwiper = undefined;
-            }
+        } else if (chooseSwiper) {
+            chooseSwiper.destroy(true, true);
+            chooseSwiper = null;
         }
-    }
 
-    handleChooseLayout();
-    window.addEventListener('resize', handleChooseLayout);
-});
-
-
-// Featured Vendor SLiders
-
-document.addEventListener("DOMContentLoaded", function() {
-    
-    const vendorSwiper = new Swiper('.vendors-swiper', {
-        slidesPerView: 1.2,
-        spaceBetween: 20,
-        loop: true,
-        autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-        },
-        centeredSlides: true,
-        navigation: {
-            nextEl: '.vendor-next',
-            prevEl: '.vendor-prev',
-        },
-        breakpoints: {
-            // Mobile (Large)
-            576: {
-                slidesPerView: 1.5,
-            },
-            // Tablet
-            768: {
-                slidesPerView: 2.2,
-            },
-            // Desktop
-            1024: {
-                slidesPerView: 3.2, /* 3 cards full, 4th partial */
-                spaceBetween: 30,
-            }
-        }
-    });
-
-    // Mobile click fix for cards
-    const vendorCards = document.querySelectorAll('.vendor-card');
-    vendorCards.forEach(card => {
-        card.addEventListener('click', () => {
-            vendorCards.forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
-        });
-    });
-});
-
-
-// Locations SLider
-
-document.addEventListener("DOMContentLoaded", function() {
-    let locationSwiper;
-
-    function handleLocationLayout() {
-        if (window.innerWidth < 992) {
-            // Mobile/Tablet: Slider Initialize
+        // C. Locations Slider (< 992)
+        if (width < 992) {
             if (!locationSwiper) {
                 locationSwiper = new Swiper('.locations-swiper', {
                     slidesPerView: 1.2,
                     centeredSlides: true,
                     spaceBetween: 15,
                     loop: true,
-                    autoplay: {
-                        delay: 3000,
-                        disableOnInteraction: false,
-                    },
-                    pagination: {
-                        el: '.swiper-pagination',
-                        clickable: true,
-                    },
+                    pagination: { el: '.swiper-pagination', clickable: true },
                     breakpoints: {
                         600: { slidesPerView: 2.2 },
                         768: { slidesPerView: 2.5 }
                     }
                 });
             }
-        } else {
-            // Desktop: Slider Destroy for Grid
-            if (locationSwiper) {
-                locationSwiper.destroy(true, true);
-                locationSwiper = undefined;
-            }
+        } else if (locationSwiper) {
+            locationSwiper.destroy(true, true);
+            locationSwiper = null;
         }
     }
 
-    handleLocationLayout();
-    window.addEventListener('resize', handleLocationLayout);
+    // --- 4. INITIALIZE & RESIZE EVENT ---
+    handleResponsiveSliders();
+    
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(handleResponsiveSliders, 250); // Performance optimization
+    });
+
+    // --- 5. INTERACTIVE CARD CLICKS ---
+    document.querySelectorAll('.vendor-card, .feature-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const container = this.closest('.swiper-wrapper') || this.parentElement;
+            container.querySelectorAll('.active').forEach(activeCard => {
+                if (activeCard !== this) activeCard.classList.remove('active');
+            });
+            this.classList.toggle('active');
+        });
+    });
+
 });
