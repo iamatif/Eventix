@@ -1,113 +1,1270 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eventix - Best Events Platform</title>
 
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <!-- Font Awesome (Icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 1. Add Swiper CSS in <head> -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
 
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
     <!-- Eventix Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark eventix-header sticky-top">
-        <div class="container">
-            
-            <!-- LEFT AREA: Logo (Image + Text) -->
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Logo" class="logo-icon">
-                <span class="logo-text">eventix</span>
+      <div class="container flex-wrap flex-lg-nowrap">
+        <!-- 1. LEFT: Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img src="assets/img/others/logo.png" alt="Logo" class="logo-icon" />
+        </a>
+
+        <!-- 2. RIGHT: Mobile Actions (Visible on Mobile & Desktop) -->
+        <div
+          class="ms-auto d-flex align-items-center gap-2 gap-md-3 order-lg-3"
+        >
+          <!-- Login & Register -->
+          <a
+            href="#"
+            class="btn-login-sm text-white text-decoration-underline d-lg-none"
+            >LOGIN</a
+          >
+          <a href="#" class="btn-login d-none d-lg-inline-block text-white"
+            >LOGIN</a
+          >
+          <a href="#" class="btn btn-register btn-sm-mobile">Register</a>
+
+          <!-- Localization (Language) -->
+          <div class="dropdown me-1 me-lg-3">
+            <a
+              class="nav-link dropdown-toggle d-flex align-items-center lang-link p-0"
+              href="#"
+              id="langMobile"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <img
+                src="https://flagcdn.com/w20/us.png"
+                alt="English"
+                class="flag-icon"
+              />
+              <span class="ms-1 d-none d-md-inline">EN</span>
             </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end dropdown-dark border-0 shadow"
+              aria-labelledby="langMobile"
+            >
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/w20/fr.png"
+                    width="18"
+                    class="me-2"
+                  />
+                  FR</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/w20/ae.png"
+                    width="18"
+                    class="me-2"
+                  />
+                  AR</a
+                >
+              </li>
+            </ul>
+          </div>
 
-            <!-- Mobile Toggle Button -->
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#eventixNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <!-- MIDDLE AREA: Navigation Links -->
-            <div class="collapse navbar-collapse" id="eventixNav">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <!-- Mega Menu (Events) -->
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Events</a>
-                        <div class="dropdown-menu megamenu shadow-lg border-0" role="menu">
-                            <div class="container">
-                                <div class="row g-3 py-3">
-                                    <div class="col-lg-4 col-12">
-                                        <h6 class="megamenu-title">Trending Events</h6>
-                                        <ul class="list-unstyled megamenu-list">
-                                            <li><a href="#"><i class="fa-solid fa-music"></i> Music Festivals</a></li>
-                                            <li><a href="#"><i class="fa-solid fa-laptop-code"></i> Tech Conferences</a></li>
-                                            <li><a href="#"><i class="fa-solid fa-microphone"></i> Stand-up Comedy</a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-lg-4 col-12 border-start-lg">
-                                        <h6 class="megamenu-title">Explore by City</h6>
-                                        <ul class="list-unstyled megamenu-list">
-                                            <li><a href="#">Mumbai</a></li>
-                                            <li><a href="#">Dubai</a></li>
-                                            <li><a href="#">London</a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-lg-4 col-12 d-none d-lg-block">
-                                        <div class="mega-promo-box">
-                                            <p>Create your own event and reach millions!</p>
-                                            <button class="btn btn-sm btn-light">Get Started</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
-                        <ul class="dropdown-menu dropdown-dark border-0 shadow">
-                            <li><a class="dropdown-item" href="#">Art & Culture</a></li>
-                            <li><a class="dropdown-item" href="#">Sports</a></li>
-                            <li><a class="dropdown-item" href="#">Education</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Blogs</a>
-                    </li>
-                </ul>
-
-                <!-- RIGHT AREA: CTAs & Language Switcher -->
-                <div class="d-flex align-items-center flex-column flex-lg-row gap-3">
-                    <a href="#" class="btn-login text-white me-lg-2">LOGIN</a>
-                    <a href="#" class="btn btn-register shadow-sm">Register</a>
-
-                    <!-- Language Switcher -->
-                    <div class="dropdown border-start ps-lg-3">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center lang-link" href="#" data-bs-toggle="dropdown">
-                            <img src="https://flagcdn.com/w20/us.png" alt="English" class="flag-icon me-1">
-                            <span>EN</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end dropdown-dark border-0 shadow">
-                            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/fr.png" width="18" class="me-2"> French</a></li>
-                            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/ae.png" width="18" class="me-2"> Arabic</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+          <!-- Hamburger Toggle (Target changed to Offcanvas) -->
+          <button
+            class="navbar-toggler border-0 ms-2 p-0"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#eventixNav"
+          >
+            <i class="fa-solid fa-bars-staggered text-white fs-4"></i>
+          </button>
         </div>
+
+        <!-- 3. MIDDLE: Menu Links (Now as Offcanvas Sidebar) -->
+        <div
+          class="offcanvas offcanvas-end text-bg-dark order-lg-2"
+          tabindex="-1"
+          id="eventixNav"
+          aria-labelledby="eventixNavLabel"
+        >
+          <!-- Offcanvas Header (Mobile Only) -->
+          <div
+            class="offcanvas-header border-bottom border-secondary d-lg-none"
+          >
+            <h5 class="offcanvas-title" id="eventixNavLabel">
+              <img src="assets/img/logo.png" alt="Logo" style="height: 25px" />
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="offcanvas"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <ul class="navbar-nav mr-auto mb-2 mb-lg-0 mt-3 mt-lg-0">
+              <!-- Dropdown Events -->
+              <li class="nav-item dropdown has-megamenu">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="eventsDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                >
+                  Events
+                </a>
+                <div class="dropdown-menu megamenu shadow-lg border-0">
+                  <div class="container p-0">
+                    <div class="row g-3 py-3 px-3 px-lg-0">
+                      <!-- Columns exactly as you had them -->
+                      <div class="col-lg-3 col-12">
+                        <h6 class="megamenu-title">Trending Events</h6>
+                        <ul class="list-unstyled megamenu-list">
+                          <li><a href="#">Music Festivals</a></li>
+                          <li><a href="#">Tech Conferences</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-12">
+                        <h6 class="megamenu-title d-lg-block">By City</h6>
+                        <ul class="list-unstyled megamenu-list">
+                          <li><a href="#">Mumbai</a></li>
+                          <li><a href="#">London</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-12">
+                        <h6 class="megamenu-title d-lg-block">Services</h6>
+                        <ul class="list-unstyled megamenu-list">
+                          <li><a href="#">Venues</a></li>
+                          <li><a href="#">Catering</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-12">
+                        <h6 class="megamenu-title d-lg-block">Top Vendors</h6>
+                        <ul class="list-unstyled megamenu-list">
+                          <li><a href="#">Premium Photography</a></li>
+                          <li><a href="#">Elite Decor</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  >Categories</a
+                >
+                <ul class="dropdown-menu dropdown-dark border-0">
+                  <li><a class="dropdown-item" href="#">Art & Culture</a></li>
+                  <li><a class="dropdown-item" href="#">Sports</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="#">Blogs</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <!-- Content for Demo -->
-    <div style="height: 100vh; background: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop') center/cover;"></div>
+    <!-- Hero Section -->
+    <section
+      class="hero-section d-flex align-items-center"
+      style="
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url(&quot;assets/img/banners/hero-banner.png&quot;) center/cover
+            no-repeat;
+      "
+    >
+      <!-- Background Overlay Shapes (For that diagonal maroon look) -->
+      <div class="hero-overlay-shape"></div>
 
+      <div class="container position-relative z-index-2">
+        <div class="row align-items-center gy-5">
+          <!-- Left Side: Text Content -->
+          <div class="col-lg-7 text-white">
+            <h1 class="hero-title fw-bold mb-3">
+              Plan Your Perfect <br />
+              Event with <span class="text-yellow">Trusted Vendors</span>
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Connect With Bulgaria's Top Event Service Providers. From Venues
+              To Photographers, Find Everything You Need In One Place.
+            </p>
+            <a href="#" class="btn btn-maroon-outline px-4 py-2"
+              >Browse Categories</a
+            >
+          </div>
+
+          <!-- Right Side: Search Card (Glassmorphism) -->
+          <div class="col-lg-5">
+            <div class="search-card p-4 p-md-5">
+              <form action="#" method="post">
+                <div class="mb-4">
+                  <label class="form-label text-uppercase small tracking-wider"
+                    >Vendor Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control hero-input"
+                    placeholder="Enter Name"
+                  />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label text-uppercase small tracking-wider"
+                    >Event Category</label
+                  >
+                  <select class="form-select hero-input">
+                    <option selected>Select Category</option>
+                    <option>Wedding</option>
+                    <option>Corporate</option>
+                  </select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label text-uppercase small tracking-wider"
+                    >Event Location</label
+                  >
+                  <select class="form-select hero-input">
+                    <option selected>Select Location</option>
+                    <option>Sofia</option>
+                    <option>Plovdiv</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-maroon w-100 py-3 mt-2">
+                  Search
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Updated Partner Logos Section -->
+        <div class="row mt-5 pt-lg-5">
+          <div class="col-12">
+            <!-- Swiper Slider -->
+            <div class="swiper partner-slider">
+              <div class="swiper-wrapper align-items-center">
+                <!-- Logo 1 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-1.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 2 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-2.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 3 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-3.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 4 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-4.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 5 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-5.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+
+                <!-- Duplicate Logos -->
+
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-1.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 2 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-2.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+                <!-- Logo 3 -->
+                <div class="swiper-slide text-center">
+                  <img
+                    src="assets/img/partners/logo-3.png"
+                    alt="Partner"
+                    class="partner-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Add Swiper JS before your custom script.js -->
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section
+      class="services-section py-100"
+      style="
+        background: url(assets/img/banners/right-service-banner.png)
+          center/cover no-repeat;
+      "
+    >
+      <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+          <h2 class="section-title text-white fw-bold">
+            Find the Right Service
+          </h2>
+          <p class="section-subtitle text-white-50 mx-auto">
+            Browse Vendors By Service Category And Compare Options That Match
+            Your Needs And Budget.
+          </p>
+        </div>
+
+        <!-- Service Slider / Grid Wrapper -->
+        <div class="swiper service-swiper">
+          <div class="swiper-wrapper service-grid">
+            <!-- Category 1: Venues -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-red">
+                  <img src="assets/img/icons/venues.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">Venues</h5>
+                <p class="card-text">234+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 2: Photographers -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-blue">
+                  <img
+                    src="assets/img/icons/photographer.svg"
+                    alt="icon/venues"
+                  />
+                </div>
+                <h5 class="card-title">Photographers</h5>
+                <p class="card-text">156+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 3: DJs (Highlighted/Active) -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-purple">
+                  <img src="assets/img/icons/music.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">DJs & Music</h5>
+                <p class="card-text">98+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 4: Caterers -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-orange">
+                  <img src="assets/img/icons/caterers.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">Caterers</h5>
+                <p class="card-text">187+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 5: Decor -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-pink">
+                  <img src="assets/img/icons/decor.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">Decor & Styling</h5>
+                <p class="card-text">142+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 6: Entertainment -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-yellow">
+                  <img
+                    src="assets/img/icons/entertainement.svg"
+                    alt="icon/venues"
+                  />
+                </div>
+                <h5 class="card-title">Entertainment</h5>
+                <p class="card-text">76+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 7: Rentals -->
+            <div class="swiper-slide">
+              <div class="service-card">
+                <div class="icon-box icon-green">
+                  <img src="assets/img/icons/rentals.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">Rentals</h5>
+                <p class="card-text">89+ vendors</p>
+              </div>
+            </div>
+
+            <!-- Category 8: Beauty -->
+            <div class="swiper-slide">
+              <div class="service-card border-end-0">
+                <div class="icon-box icon-indigo">
+                  <img src="assets/img/icons/beauty.svg" alt="icon/venues" />
+                </div>
+                <h5 class="card-title">Beauty & Makeup</h5>
+                <p class="card-text">123+ vendors</p>
+              </div>
+            </div>
+          </div>
+          <!-- Pagination for Mobile Only -->
+          <div class="swiper-pagination d-lg-none"></div>
+        </div>
+
+        <!-- View All Button -->
+        <div class="view-all-wrapper text-center mt-4 mt-lg-5">
+          <a href="#" class="btn btn-outline-maroon px-5 py-3"
+            >View All Categories</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Ads Management Section -->
+    <section class="ads-section">
+      <!-- Layout Wrapper 
+             Class "ad-layout-split" -> Option 2 (Side by Side)
+             Class "ad-layout-wide"  -> Option 1 (Full Width)
+        -->
+      <div class="ad-wrapper ad-layout-split" id="adContainer">
+        <!-- Ad Box 1 -->
+        <div class="ad-box">
+          <a href="#" target="_blank">
+            <img src="assets/img/ads/ads-area.png" alt="Ad 1" class="ad-img" />
+            <div class="ad-overlay">
+              <span class="btn btn-sm btn-maroon">Book Now</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Ad Box 2 (Only visible in Split Layout) -->
+        <!-- <div class="ad-box secondary-ad">
+            <a href="#" target="_blank">
+              <img
+                src="assets/img/ads/ads-area.png"
+                alt="Ad 2"
+                class="ad-img"
+              />
+              <div class="ad-overlay">
+                <span class="btn btn-sm btn-maroon">View Offer</span>
+              </div>
+            </a>
+          </div> -->
+      </div>
+    </section>
+
+    <!-- Occasions Section -->
+    <section class="occasions-section bg-white py-100">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+          <h2 class="text-dark fw-bold display-5">Find the Right Service</h2>
+          <p class="text-muted mx-auto" style="max-width: 800px">
+            Quickly Discover The Perfect Type Of Event For Your Occasion. Browse
+            Through Birthdays, Anniversaries, Team Building Activities, And More
+            — All Designed To Help You Plan Effortlessly And Find The Right
+            Services For Every Celebration.
+          </p>
+        </div>
+
+        <!-- Occasions Grid -->
+        <div class="row g-4">
+          <!-- Row 1: 4 Columns -->
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/birthday.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img src="assets/img/icons/birthday.svg" alt="icon-service" />
+              </div>
+              <h4 class="occ-title">Birthdays</h4>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/annivarsary.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img
+                  src="assets/img/icons/anniversaries.svg"
+                  alt="icon-service"
+                />
+              </div>
+              <h4 class="occ-title">Anniversaries</h4>
+            </div>
+          </div>
+
+          <!-- Active/Hovered State Example -->
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/team-building.jpg&quot;);
+              "
+            >
+              <div class="occ-icon"><i class="fa-solid fa-users-gear"></i></div>
+              <h4 class="occ-title">Team Building</h4>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/weddings.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img src="assets/img/icons/weddings.svg" alt="icon-service" />
+              </div>
+              <h4 class="occ-title">Weddings</h4>
+            </div>
+          </div>
+
+          <!-- Row 2: 2 Small + 1 Large Column -->
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/Corporate\ Events.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img
+                  src="assets/img/icons/corporate-events.svg"
+                  alt="icon-service"
+                />
+              </div>
+              <h4 class="occ-title">Corporate Events</h4>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div
+              class="occasion-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/Parties.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img src="assets/img/icons/parties.svg" alt="icon-service" />
+              </div>
+              <h4 class="occ-title">Parties</h4>
+            </div>
+          </div>
+
+          <!-- Double Width Card (col-lg-6) -->
+          <div class="col-lg-6 col-md-12">
+            <div
+              class="occasion-card wide-card"
+              style="
+                background-image: url(&quot;assets/img/occassions/Other\ Events.jpg&quot;);
+              "
+            >
+              <div class="occ-icon">
+                <img
+                  src="assets/img/icons/other-events.svg"
+                  alt="icon-service"
+                />
+              </div>
+              <h4 class="occ-title">Other Events</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Eventix Section -->
+    <section
+      class="why-choose-section py-100"
+      style="
+        background: url(&quot;assets/img/banners/why-choose.png&quot;)
+          center/cover no-repeat;
+      "
+    >
+      <div class="container">
+        <!-- Section Header -->
+        <div class="row align-items-end mb-5">
+          <div class="col-md-8 text-white">
+            <h2 class="section-title fw-bold mb-2">Why Choose EventiX</h2>
+            <p class="section-subtitle opacity-75 mb-4">
+              The Most Trusted Event Marketplace In Bulgaria
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <a href="#" class="btn btn-maroon px-4 py-2 rounded-pill"
+              >About Us</a
+            >
+          </div>
+        </div>
+
+        <!-- Features Slider / Grid -->
+        <div class="swiper choose-swiper">
+          <div class="swiper-wrapper choose-grid-row">
+            <!-- Card 1 -->
+            <div class="swiper-slide col-lg-3">
+              <div class="feature-card">
+                <!-- Default Front State -->
+                <div class="card-front">
+                  <div class="feat-icon-box">
+                    <img
+                      src="assets/img/icons/messaging-dots.svg"
+                      alt="icon-choos-area"
+                    />
+                  </div>
+                  <h5 class="feat-title">Centralized Discovery</h5>
+                </div>
+                <!-- Hover Reveal State -->
+                <div class="card-reveal">
+                  <h5 class="feat-title mb-3">Centralized Discovery</h5>
+                  <p class="feat-desc small">
+                    Easily find all event services in one single platform
+                    without hassle.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 (Initially Active to match screenshot) -->
+            <div class="swiper-slide col-lg-3">
+              <div class="feature-card">
+                <div class="card-front">
+                  <div class="feat-icon-box">
+                    <i class="fa-solid fa-user-check"></i>
+                  </div>
+                  <h5 class="feat-title">Verified Profiles</h5>
+                </div>
+                <div class="card-reveal">
+                  <h5 class="feat-title mb-3">Verified Profiles</h5>
+                  <p class="feat-desc small">
+                    All vendors are thoroughly vetted to ensure quality and
+                    reliability.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="swiper-slide col-lg-3">
+              <div class="feature-card">
+                <div class="card-front">
+                  <div class="feat-icon-box">
+                    <img
+                      src="assets/img/icons/quote-system.svg"
+                      alt="icon-choos-area"
+                    />
+                  </div>
+                  <h5 class="feat-title">Easy quote system</h5>
+                </div>
+                <div class="card-reveal">
+                  <h5 class="feat-title mb-3">Easy quote system</h5>
+                  <p class="feat-desc small">
+                    Get instant quotes from multiple vendors to compare prices
+                    easily.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="swiper-slide col-lg-3">
+              <div class="feature-card">
+                <div class="card-front">
+                  <div class="feat-icon-box">
+                    <img
+                      src="assets/img/icons/event-planning.svg"
+                      alt="icon-choos-area"
+                    />
+                  </div>
+                  <h5 class="feat-title">Built for Event Planning</h5>
+                </div>
+                <div class="card-reveal">
+                  <h5 class="feat-title mb-3">Built for Event Planning</h5>
+                  <p class="feat-desc small">
+                    Tools designed specifically to make your event planning
+                    journey smooth.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination d-lg-none mt-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Vendors Section -->
+    <section class="vendors-section bg-light overflow-hidden py-100">
+      <div class="container">
+        <!-- Header Row -->
+        <div class="row align-items-center mb-5 gy-4">
+          <div class="col-md-8">
+            <h2 class="section-title fw-bold text-dark mb-2">
+              Featured Vendors
+            </h2>
+            <p class="section-subtitle text-muted mb-0">
+              Discover Top-Rated Professionals Ready To Make Your Event
+              Unforgettable
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <a href="#" class="btn btn-maroon px-4 py-2 rounded-pill"
+              >View All Vendors</a
+            >
+          </div>
+        </div>
+
+        <!-- Vendors Swiper -->
+        <div class="swiper vendors-swiper mb-4">
+          <div class="swiper-wrapper">
+            <!-- Vendor Card 1 (Active/Hovered Style) -->
+            <div class="swiper-slide">
+              <div class="vendor-card">
+                <div class="vendor-img-wrapper">
+                  <img
+                    src="assets/img/vendors/photography-studio.jpg"
+                    alt="Vendor"
+                    class="vendor-img"
+                  />
+                  <span class="badge-rating"
+                    ><i class="fa-solid fa-star text-warning"></i> 4.9
+                    <small>(127)</small></span
+                  >
+                </div>
+                <div class="vendor-info p-4">
+                  <div class="gap-2 mb-2">
+                    <span class="vendor-tag"
+                      ><i class="fa-solid fa-location-dot"></i> Sofia</span
+                    >
+                    <span class="vendor-tag">Photography</span>
+                  </div>
+                  <h4 class="vendor-name">Elite Photography Studio</h4>
+                  <p class="vendor-desc">
+                    Award-Winning Wedding And Event Photography With 10+ Years
+                    Of Experience
+                  </p>
+                </div>
+                <a href="#" class="btn-get-quote">Get Quote</a>
+              </div>
+            </div>
+
+            <!-- Vendor Card 2 (Static Style) -->
+            <div class="swiper-slide">
+              <div class="vendor-card">
+                <div class="vendor-img-wrapper">
+                  <img
+                    src="assets/img/vendors/yestrebets-hotels.jpg"
+                    alt="Vendor"
+                    class="vendor-img"
+                  />
+                  <span class="badge-sponsored">Sponsored</span>
+                </div>
+                <div class="vendor-info p-4">
+                  <div class="gap-2 mb-2">
+                    <span class="vendor-tag"
+                      ><i class="fa-solid fa-location-dot"></i> Sofia</span
+                    >
+                  </div>
+                  <h4 class="vendor-name">Yestrebets Hotel</h4>
+                  <p class="vendor-desc">
+                    Luxurious Event Spaces Perfect For Weddings, Corporate
+                    Events, And Celebrations
+                  </p>
+                </div>
+                <a href="#" class="btn-get-quote">Get Quote</a>
+              </div>
+            </div>
+
+            <!-- Vendor Card 3 -->
+            <div class="swiper-slide">
+              <div class="vendor-card">
+                <div class="vendor-img-wrapper">
+                  <img
+                    src="assets/img/vendors/hair-studio.png"
+                    alt="Vendor"
+                    class="vendor-img"
+                  />
+                  <span class="badge-sponsored">Sponsored</span>
+                </div>
+                <div class="vendor-info p-4">
+                  <div class="gap-2 mb-2">
+                    <span class="vendor-tag"
+                      ><i class="fa-solid fa-location-dot"></i> Sofia</span
+                    >
+                  </div>
+                  <h4 class="vendor-name">Hair House Studio</h4>
+                  <p class="vendor-desc">
+                    Professional DJs And Entertainment For All Types Of Events
+                    And Celebrations
+                  </p>
+                </div>
+                <a href="#" class="btn-get-quote">Get Quote</a>
+              </div>
+            </div>
+
+            <!-- Vendor Card 4 -->
+            <div class="swiper-slide">
+              <div class="vendor-card">
+                <div class="vendor-img-wrapper">
+                  <img
+                    src="assets/img/vendors/Gourmet-catering.jpg"
+                    alt="Vendor"
+                    class="vendor-img"
+                  />
+                  <span class="badge-rating"
+                    ><i class="fa-solid fa-star text-warning"></i> 4.8
+                    <small>(95)</small></span
+                  >
+                </div>
+                <div class="vendor-info p-4">
+                  <div class="gap-2 mb-2">
+                    <span class="vendor-tag"
+                      ><i class="fa-solid fa-location-dot"></i> Sofia</span
+                    >
+                  </div>
+                  <h4 class="vendor-name">Gourmet Catering</h4>
+                  <p class="vendor-desc">
+                    Exquisite Culinary Experiences Tailored To Your Unique Event
+                    Needs.
+                  </p>
+                </div>
+                <a href="#" class="btn-get-quote">Get Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Navigation Arrows (Bottom Left) -->
+        <div class="vendor-nav-wrapper d-flex gap-3">
+          <div class="vendor-prev">
+            <i class="fa-solid fa-chevron-left"></i>
+          </div>
+          <div class="vendor-next">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ads Management Section 2 -->
+    <section class="ads-section">
+      <!-- Layout Wrapper 
+             Class "ad-layout-split" -> Option 2 (Side by Side)
+             Class "ad-layout-wide"  -> Option 1 (Full Width)
+        -->
+      <div class="ad-wrapper ad-layout-split" id="adContainer">
+        <!-- Ad Box 1 -->
+        <div class="ad-box">
+          <a href="#" target="_blank">
+            <img src="assets/img/ads/ads-area.png" alt="Ad 1" class="ad-img" />
+            <div class="ad-overlay">
+              <span class="btn btn-sm btn-maroon">Book Now</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Ad Box 2 (Only visible in Split Layout) -->
+        <!-- <div class="ad-box secondary-ad">
+            <a href="#" target="_blank">
+              <img
+                src="assets/img/ads/ads-area.png"
+                alt="Ad 2"
+                class="ad-img"
+              />
+              <div class="ad-overlay">
+                <span class="btn btn-sm btn-maroon">View Offer</span>
+              </div>
+            </a>
+          </div> -->
+      </div>
+    </section>
+
+    <!-- Popular Locations Section -->
+    <section class="locations-section py-100 bg-white overflow-hidden">
+      <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+          <h2 class="section-title fw-bold text-dark">Popular Locations</h2>
+          <p
+            class="section-subtitle text-muted mx-auto"
+            style="max-width: 600px"
+          >
+            Find Event Vendors In Major Cities Across Bulgaria
+          </p>
+        </div>
+
+        <!-- Locations Grid / Slider -->
+        <div class="swiper locations-swiper">
+          <div class="swiper-wrapper locations-grid-wrapper">
+            <!-- 1. Sofia (Wide) -->
+            <div class="swiper-slide loc-sofia">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/sofia.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Sofia</span
+                  >
+                  <span class="loc-badge">450 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Plovdiv (Tall - spans multiple rows) -->
+            <div class="swiper-slide loc-plovdiv">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/plovdiv.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Plovdiv</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Varna -->
+            <div class="swiper-slide loc-varna">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/varna.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Varna</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Burgas -->
+            <div class="swiper-slide loc-burgas">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/burgas.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Burgas</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Ruse -->
+            <div class="swiper-slide loc-ruse">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/ruse.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Ruse</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Stara Zagora -->
+            <div class="swiper-slide loc-stara">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/Stara\ zagora.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Stara Zagora</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Pleven (Wide Bottom) -->
+            <div class="swiper-slide loc-pleven">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/pleven.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Pleven</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Veliko Tarnovo (Wide Bottom) -->
+            <div class="swiper-slide loc-veliko">
+              <div
+                class="location-card"
+                style="
+                  background-image: url(&quot;assets/img/locations/veliko.png&quot;);
+                "
+              >
+                <div class="loc-content">
+                  <span class="loc-name"
+                    ><i class="fa-solid fa-location-dot"></i> Veliko
+                    Tarnovo</span
+                  >
+                  <span class="loc-badge">280 vendors</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Pagination for Slider -->
+          <div class="swiper-pagination d-lg-none mt-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vendor CTA Section -->
+    <section class="vendor-cta-section my-5">
+      <div class="container">
+        <div
+          class="cta-banner-wrapper"
+          style="
+            background: url(&quot;assets/img/banners/banner-of-footer-cta.png&quot;)
+              center/cover no-repeat;
+          "
+        >
+          <!-- Background Decorative Shapes -->
+          <!-- <div class="cta-bg-shape"></div> -->
+
+          <div class="row align-items-center h-100 px-80">
+            <!-- Left Side: Content -->
+            <div class="col-lg-7 text-white py-100 z-index-2">
+              <h2 class="cta-title fw-bold mb-4">
+                Are You an Event <br />
+                <span> Service Provider? </span>
+              </h2>
+              <p class="cta-subtitle mb-5 opacity-75">
+                Join EventiX.Bg And Connect With Thousands Of Event Planners
+                Across Bulgaria.Grow Your Business And Showcase Your Services To
+                The Right Audience.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="#" class="btn btn-maroon px-4 py-2 rounded-pill"
+                  >Become A Vendor</a
+                >
+                <a href="#" class="btn btn-outline-white px-4 py-2 rounded-pill"
+                  >Learn More</a
+                >
+              </div>
+            </div>
+
+            <!-- Right Side: Model Image -->
+            <div class="col-lg-5 d-lg-block d-md-none d-sm-none">
+              <div class="model-img-container">
+                <img
+                  src="assets/img/others/event-img-right.png"
+                  alt="Vendor Model"
+                  class="model-img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section pyb-100 bg-dark-eventix text-white mt-100">
+      <div class="container">
+        <!-- Main Footer Content -->
+        <div class="row gy-5 mb-5">
+          <!-- Column 1: Brand Info -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-brand mb-4">
+              <!-- Replace with your actual colorful logo image -->
+              <img
+                src="assets/img/others/logo-footer.png"
+                alt="eventix"
+                class="footer-logo mb-3"
+              />
+              <p class="footer-tagline opacity-75 mt-3">
+                Bulgaria's premier marketplace for <br />
+                event services and vendors.
+              </p>
+            </div>
+            <!-- Social Icons -->
+            <div class="d-flex gap-3 mt-4">
+              <a href="#" class="social-icon-box">
+                <img src="assets/img/icons/Facebook.svg" alt="insta-icon">
+              </a>
+              <a href="#" class="social-icon-box">
+                <img src="assets/img/icons/Instagram.svg" alt="insta-icon">
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2: Discover -->
+          <div class="col-lg-2 col-md-6">
+            <h4 class="footer-heading fw-bold mb-4">Discover</h4>
+            <ul class="list-unstyled footer-links">
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Categories</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Company -->
+          <div class="col-lg-3 col-md-6">
+            <h4 class="footer-heading fw-bold mb-4">Company</h4>
+            <ul class="list-unstyled footer-links">
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Legal -->
+          <div class="col-lg-3 col-md-6">
+            <h4 class="footer-heading fw-bold mb-4">Legal</h4>
+            <ul class="list-unstyled footer-links">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Support</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Bar Divider -->
+        <hr class="border-secondary opacity-25 mb-4" />
+
+        <!-- Copyright Info -->
+        <div class="footer-bottom">
+          <div class="row align-items-center gy-3">
+            <div class="col-12">
+              <p class="small opacity-75 mb-3 copyright-text">
+                <strong style="color: white !important;">www.eventix.bg</strong> © 2025 All rights reserved. The
+                texts on this site are subject to copyright and may not be
+                copied except with the express consent of the site owner. For
+                information, contact us at the contact numbers.
+              </p>
+            </div>
+            <!-- Extra Links Bottom -->
+            <div class="col-12">
+              <div class="d-flex flex-wrap gap-4 small footer-bottom-links">
+                <a href="#" class="fw-bold text-white text-decoration-none"
+                  >For advertising</a
+                >
+                <a href="#" class="fw-bold text-white text-decoration-none"
+                  >General terms and conditions</a
+                >
+                <a href="#" class="fw-bold text-white text-decoration-none"
+                  >Information Regarding the Processing of Personal Data</a
+                >
+                <a href="#" class="fw-bold text-white text-decoration-none"
+                  >For contacts</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
     <script src="assets/js/script.js"></script>
-</body>
+
+    <script src="assets/js/slider.js"></script>
+  </body>
 </html>

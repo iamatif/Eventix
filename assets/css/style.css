@@ -1,10 +1,14 @@
 /* --- Root Variables & Reset --- */
 :root {
-    --primary-maroon: #70011b; /* As per your screenshot Register button */
+    --primary-maroon: #5C0120; /* As per your screenshot Register button */
+    --primary-maroon-light: #9e274e;
+    --maroon-card: #800020;
     --accent-gold: #ffc107;
-    --dark-overlay: rgba(0, 0, 0, 0.75);
+    --dark-overlay: rgb(0 0 0 / 17%);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --glass-blur: blur(12px);
+    --border-white: white;
+    --purple : #5C0120;
 }
 
 * {
@@ -17,19 +21,107 @@ body {
     font-family: 'Inter', sans-serif;
     color: #fff;
 }
+/* 1. Website ka horizontal scroll khatam karne ke liye */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}
 
+select option {
+    background: rgb(112 1 27 / 87%) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.py-50{
+    padding: 50px 0px;
+}
+
+.px-50{
+    padding: 0px 50px;
+}
+
+.mt-100{
+    margin-top: 100px;
+}
+.py-80{
+    padding: 80px 0px;
+}
+
+.px-80{
+    padding: 0px 80px;
+}
+
+.py-100{
+    padding: 100px 0px;
+}
+
+.pyb-100{
+    padding: 100px 0px 50px;
+}
+
+.py-150{
+    padding: 150px 0px;
+}
+
+.py-200{
+    padding: 200px 0px;
+}
+
+.mt-50{
+    margin-top: 50px;
+}
+
+.mt-100{
+    margin-top: 100px;
+}
+
+.mt-150{
+    margin-top: 150px;
+}
+
+.mt-200{
+    margin-top: 200px;
+}
+
+@media(max-width:445px){
+    .d-sm-none {
+        display: none;
+    }
+    .py-100{
+        padding: 60px 0px;
+    }
+
+}
+
+@media(max-width:768px){
+    .d-md-none {
+    display: none;
+}
+}
+
+@media(max-width:1024px){
+    .d-tb-none {
+    display: none;
+}
+}
 /* --- Navigation Styling --- */
 .eventix-header {
     background: var(--dark-overlay);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 0.8rem 0;
+    padding: 16px 0;
+    position: absolute;
+    width: 100%;
 }
 
 /* Logo Area */
 .logo-icon {
-    height: 32px;
+    height: auto;
     filter: brightness(0) invert(1); /* Makes image white if it's dark */
     margin-right: 10px;
 }
@@ -52,7 +144,7 @@ body {
 }
 
 .navbar-nav .nav-link:hover {
-    color: var(--primary-maroon) !important;
+    color: var(--primary-maroon-light) !important;
 }
 
 /* Mega Menu Support */
@@ -82,7 +174,7 @@ body {
     text-decoration: none;
     display: block;
     padding: 8px 0;
-    font-size: 0.9rem;
+    font-size: 16px;
     transition: var(--transition);
 }
 
@@ -92,10 +184,11 @@ body {
 }
 
 .mega-promo-box {
-    background: var(--primary-maroon);
+    background: var(--primary-maroon-light);
     padding: 20px;
     border-radius: 12px;
     text-align: center;
+    color: white;
 }
 
 /* Right Side Buttons */
@@ -122,7 +215,7 @@ body {
 }
 
 .btn-register:hover {
-    background-color: #550114 !important;
+    background-color: var(--primary-maroon-light) !important;
     transform: translateY(-2px);
 }
 
@@ -151,16 +244,1186 @@ body {
     color: #fff;
 }
 
+.mr-auto{
+    margin-right: auto !important;
+    margin-left: 0px !important;
+}
 /* Responsive Fixes */
 @media (max-width: 991.98px) {
-    .navbar-collapse {
-        background: #000;
-        padding: 20px;
-        margin-top: 15px;
-        border-radius: 15px;
+    .mb-align-items-center {
+        align-items: self-start !important;
+        padding: 10px;
     }
     .border-start {
-        border-start: none !important;
+        border-left: none !important;
+    }
+}
+
+/* --- Desktop vs Mobile Fixes --- */
+
+/* Mobile par Register button aur chota */
+@media (max-width: 576px) {
+    .btn-sm-mobile {
+        padding: 5px 12px !important;
+        font-size: 10px !important;
+    }
+    .btn-login-sm {
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .logo-icon {
+        height: 25px;
+    }
+    .navbar-brand {
+        margin-right: 5px;
+    }
+}
+
+/* Dropdown Bug Fix: Mobile par dropdown content ko sahi dikhane ke liye */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #111;
+        padding: 15px;
+        border-radius: 12px;
         margin-top: 10px;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Ensure dropdowns take full width on mobile */
+    /* .dropdown-menu {
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: none !important;
+        margin-top: 5px !important;
+    } */
+
+    .megamenu {
+        padding: 10px !important;
+    }
+}
+
+
+/* --- Offcanvas Mobile Specific Styling --- */
+@media (max-width: 991.98px) {
+    .offcanvas {
+        width: 280px !important;
+        background: rgba(15, 15, 15, 0.98) !important;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-left: 2px solid #70011b; /* Maroon highlight */
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 12px 15px !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    /* Megamenu adjustment inside sidebar */
+    .megamenu {
+        position: static !important;
+        width: 100% !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: none !important;
+        margin: 10px 0 !important;
+    }
+}
+
+/* --- Keep it horizontal on Desktop --- */
+@media (min-width: 992px) {
+    .offcanvas {
+        position: static !important;
+        visibility: visible !important;
+        transform: none !important;
+        background: transparent !important;
+        border: none !important;
+        width: auto !important;
+        display: flex;
+        flex-grow: 1;
+    }
+    .offcanvas-body {
+        display: flex;
+        padding: 0;
+        overflow: visible;
+    }
+}
+
+#eventixNav {
+    height: 100vh;
+}
+
+
+.offcanvas {
+    background-color: #0a0a0a !important;
+}
+
+/* 3. Backdrop (Piche ka kala parda) ko smooth banana */
+.offcanvas-backdrop.show {
+    opacity: 0.7 !important;
+    transition: opacity 0.5s ease;
+}
+
+/* 4. Desktop par menu ko stable rakhne ke liye */
+@media (min-width: 992px) {
+    .offcanvas {
+        transform: none !important;
+        visibility: visible !important;
+        transition: none !important; /* Desktop par animation nahi chahiye */
+        background-color: transparent !important;
+    }
+}
+
+/* Mobile specific fixes */
+@media (max-width: 991.98px) {
+    .offcanvas-body {
+        padding: 2rem 1.5rem !important;
+    }
+    
+}
+
+/* --- Hero Section Specific --- */
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    padding: 200px 0 30px 0;
+    overflow: hidden;
+}
+
+/* Diagonal Overlay Shape (Left Side maroon tint) */
+.hero-overlay-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(110deg, rgba(32, 0, 8, 0) 30%, transparent 80%);
+    z-index: 1;
+}
+
+.z-index-2 { position: relative; z-index: 2; }
+
+/* Text Styling */
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive Font Size */
+    line-height: 1.1;
+    color: #ffffff;
+    text-align: left;
+}
+
+.text-yellow {
+    color: #ffc800; /* Gold/Yellow from screenshot */
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 550px;
+    text-align: left;
+}
+
+/* Button Styling */
+.btn-maroon {
+    background-color: var(--primary-maroon) !important;
+    border: 1px solid var(--border-white);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.btn-maroon:hover {
+    background-color: var(--primary-maroon-light) !important;
+}
+
+.btn-maroon-outline {
+    background-color: var(--primary-maroon) !important;
+    border: 1px solid var(--primary-maroon);
+    background: rgba(112, 1, 27, 0.2);
+    color: #fff;
+    border-radius: 50px;
+    float: left;
+}
+
+
+.btn-maroon-outline:hover {
+    background-color: var(--primary-maroon-light) !important;
+}
+
+/* --- Search Card (Glassmorphism) --- */
+.search-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    text-align: left;
+}
+
+.form-label {
+    color: #fff;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+}
+
+.hero-input {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #fff !important;
+    border-radius: 50px;
+    padding: 12px 20px;
+}
+
+.hero-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-select.hero-input {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.partner-img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 200px 0 50px 0;
+        text-align: center;
+    }
+    .hero-overlay-shape {
+        width: 100%;
+    }
+    .choose-grid-row {
+        padding-top: 0px;
+        padding-bottom: 80px;
+    }
+    .partner-logos-wrapper {
+        justify-content: center !important;
+    }
+}
+
+.partner-slider {
+    width: 100%;
+    padding: 20px 0;
+    overflow: hidden; /* Bahar ke logos hide karne ke liye */
+}
+
+.partner-img {
+    height: 30px; /* Logos ki height set karein */
+    width: auto;
+    max-width: 150px;
+    filter: brightness(0) invert(1); /* Logos ko white karne ke liye */
+    opacity: 0.6;
+    transition: var(--transition);
+    object-fit: contain;
+}
+
+.partner-img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Swiper wrapper alignment fix */
+.swiper-wrapper {
+    transition-timing-function: linear !important; /* Smooth continuous movement ke liye */
+}
+
+
+/* --- Services Section Styling --- */
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    max-width: 600px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+/* Card Styling */
+.service-card {
+    padding: 40px 20px;
+    text-align: center;
+    border-right: 2px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+    transition: var(--transition);
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Screenshot Highlight Effect (Maroon Gradient) */
+.service-card.active, .service-card:hover {
+    background: linear-gradient(180deg, rgba(112, 1, 27, 0) 0%, rgba(112, 1, 27, 0.4) 100%);
+    /* border-bottom: 2px solid var(--primary-maroon); */
+}
+
+.card-title {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.card-text {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+/* Icon Box Styling */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+/* Custom Icon Colors (Matching Screenshot) */
+.icon-red i { color: #f43f5e; }
+.icon-blue i { color: #3b82f6; }
+.icon-purple i { color: #a855f7; }
+.icon-orange i { color: #f97316; }
+.icon-pink i { color: #ec4899; }
+.icon-yellow i { color: #eab308; }
+.icon-green i { color: #22c55e; }
+.icon-indigo i { color: #6366f1; }
+
+/* Desktop Grid specific (5 Columns) */
+@media (min-width: 1024px) {
+    .service-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; /* Center bottom items */
+    }
+    .service-grid .swiper-slide {
+        width: 20%; /* Exact 5 columns */
+    }
+    /* Grid Lines Fix for Desktop */
+    .service-grid .swiper-slide:nth-child(5n) .service-card {
+        border-right: none;
+    }
+    .service-grid .swiper-slide:nth-child(n+6) .service-card {
+        border-bottom: none;
+    }
+}
+
+/* Button Outline */
+.btn-outline-maroon {
+    border: 2px solid var(--border-white);
+    background: var(--primary-maroon);
+    color: #fff;
+    border-radius: 50px;
+    transition: var(--transition);
+    margin-top: 50px;
+    
+}
+
+.btn-outline-maroon:hover {
+    background: var(--primary-maroon-light);
+    color: #fff;
+}
+
+@media (max-width: 1023px) {
+    /* 1. Slider ke neeche extra space taaki dots cards se door rahein */
+    .service-swiper {
+        padding-bottom: 70px !important; /* Increased padding for dots */
+        overflow: visible !important;   /* Taaki scale hone wale cards cut na hon */
+    }
+
+    /* 2. Bullets ki position adjust karna */
+    .swiper-pagination {
+        bottom: 20px !important; /* Card ke bilkul neeche lekin button se upar */
+    }
+
+    /* 3. Button ko dots se door karne ke liye extra margin */
+    .view-all-wrapper {
+        margin-top: 10px !important; /* Dots aur Button ke darmiyan gap */
+    }
+    
+    /* Active slide scaling fix (Mobile par thoda chota scale rakha hai space ke liye) */
+    .swiper-slide-active .service-card {
+        transform: scale(1.02); 
+    }
+}
+
+/* Bullets Styling */
+.swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.3) !important;
+    opacity: 1;
+    transition: all 0.3s ease;
+    margin: 0 6px !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: #70011b !important; /* Maroon color */
+    width: 25px; /* Active bullet thoda lamba (Premium look) */
+    border-radius: 10px;
+}
+
+/* Button responsive padding */
+@media (max-width: 576px) {
+    .btn-outline-maroon {
+        width: 80%; /* Mobile par button thoda bada aur center */
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Ads Section */
+
+/* --- Ads Section Styling --- */
+.ads-section {
+    background-color: #ffffff; /* Deep dark background */
+    padding: 10px;
+}
+
+.ad-wrapper {
+    display: flex;
+    gap: 10px;
+    transition: all 0.5s ease;
+}
+
+.ad-box {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #111;
+    transition: var(--transition);
+}
+
+.ad-img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    border-radius: 0px;
+}
+
+/* Hover Effect */
+.ad-box:hover .ad-img {
+    transform: scale(1.03);
+}
+
+.ad-overlay {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ad-box:hover .ad-overlay {
+    opacity: 1;
+}
+
+/* --- OPTION 1: Full Width Wide Banner --- */
+.ad-layout-wide {
+    flex-direction: column;
+}
+
+.ad-layout-wide .secondary-ad {
+    display: none; /* Only one ad shown in wide mode */
+}
+
+/* --- OPTION 2: Split Double Ads (Desktop) --- */
+@media (min-width: 992px) {
+    .ad-layout-split {
+        flex-direction: row;
+    }
+    .ad-layout-split .ad-box {
+        width: 100%;
+    }
+    .ad-layout-split .ad-img {
+        height: 300px; /* Thoda zyada height square-ish feel ke liye */
+    }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 991px) {
+    .ad-wrapper {
+        flex-direction: column !important; /* Mobile par hamesha stacked */
+        gap: 15px;
+    }
+    .ad-img {
+        height: 180px; /* Mobile par smaller height */
+    }
+    .ad-overlay {
+        opacity: 1; /* Mobile par hamesha button dikhega */
+    }
+}
+
+/* Occassions Area */
+
+.occasions-section{
+    padding: 100px 0px;
+}
+.occasion-card {
+    position: relative;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.occasion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(70, 1, 20, 0.70); /* Deep Maroon Overlay */
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+
+.occasion-card:hover::before, 
+.occasion-card.active::before {
+    background: rgba(0, 0, 0, 0.1); /* Clear image on hover */
+}
+
+.occasion-card:hover,
+.occasion-card.active {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+.occ-icon, .occ-title {
+    position: relative;
+    z-index: 2;
+}
+
+/* Icon Styling (White Rounded Box) */
+.occ-icon {
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #460114; /* Maroon Icon */
+    transition: all 0.3s ease;
+}
+
+.occasion-card:hover .occ-icon,
+.occasion-card.active .occ-icon {
+    background: #460114;
+    color: #fff;
+}
+
+/* Title Styling */
+.occ-title {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Wide Card Adjustments */
+@media (min-width: 992px) {
+    .wide-card {
+        height: 300px; /* Same height, double width */
+    }
+}
+
+/* Mobile Spacing */
+@media (max-width: 768px) {
+    .occasion-card {
+        height: 250px;
+    }
+    .text-center h2 {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* Why Choose Area */
+
+.feature-card {
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden; /* Bahar wala content chhupane ke liye */
+    position: relative;
+    background: rgba(255, 255, 255, 0.05); /* Default Glass look */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+/* Front State (Icon + Heading) */
+.card-front {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.5s ease;
+}
+
+/* Reveal State (Description + Maroon BG) */
+.card-reveal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #70011b; /* Exact Maroon */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Shuru mein ye neeche chhupa hoga */
+    transform: translateY(101%); 
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- HOVER & ACTIVE LOGIC --- */
+
+/* Jab card hover ho ya active class ho */
+.feature-card:hover .card-reveal,
+.feature-card.active .card-reveal {
+    transform: translateY(0); /* Upar slide hokar aa jayega */
+}
+
+.feature-card:hover .card-front,
+.feature-card.active .card-front {
+    transform: translateY(-50px); /* Front content thoda upar move hoga */
+    opacity: 0;
+}
+
+/* Feature Icon Box */
+.feat-icon-box {
+    width: 55px;
+    height: 55px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #460114;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.feat-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.feat-desc {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* Button & Desktop Grid (Same as before) */
+@media (min-width: 992px) {
+    .choose-grid-row {
+        display: flex !important;
+        transform: none !important;
+    }
+    .choose-grid-row .swiper-slide {
+        width: 25% !important;
+        padding: 10px;
+    }
+}
+
+
+
+/* Featured Vendors */
+
+.vendor-card {
+    background: #fff;
+    border-radius: 25px;
+    overflow: visible; /* Button ko bahar nikalne ke liye */
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    height: 100%;
+    min-height: 480px !important;
+    margin-bottom: 40px; /* Space for quote button */
+    box-shadow: 0 10px 10px rgba(0,0,0,0.03);
+}
+
+.vendor-img-wrapper {
+    position: relative;
+    padding: 15px; /* Screenshot jaisa padding border ke andar */
+}
+
+.vendor-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Tags & Badges */
+.badge-rating {
+    position: absolute;
+    top: 25px; right: 25px;
+    background: #fff;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.badge-sponsored {
+    position: absolute;
+    top: 25px; right: 25px;
+    background: #000;
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+}
+
+.vendor-tag {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.vendor-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+.vendor-desc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* --- ACTIVE / HOVER STATE --- */
+.vendor-card.active, .vendor-card:hover {
+    background: var(--maroon-card); 
+    box-shadow: 0 10px 10px rgba(112, 1, 27, 0.2);
+}
+
+.vendor-card.active .vendor-name, 
+.vendor-card.active .vendor-desc,
+.vendor-card:hover .vendor-name,
+.vendor-card:hover .vendor-desc {
+    color: #fff !important;
+}
+
+.vendor-card.active .vendor-tag,
+.vendor-card:hover .vendor-tag {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* --- GET QUOTE BUTTON --- */
+.btn-get-quote {
+    position: absolute;
+    bottom: -20px;
+    left: 25px;
+    background: #111;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.btn-get-quote:hover{
+    background: var(--border-white);
+    color: var(--primary-maroon);
+}
+.vendor-card.active .btn-get-quote, 
+.vendor-card:hover .btn-get-quote {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- CUSTOM NAVIGATION ARROWS --- */
+.vendor-nav-wrapper {
+    margin-top: 20px;
+}
+
+.vendor-prev, .vendor-next {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.vendor-prev {
+    background: #70011b; /* Maroon */
+    color: #fff;
+}
+
+.vendor-next {
+    background: #111; /* Black */
+    color: #fff;
+}
+
+.vendor-prev:hover, .vendor-next:hover {
+    transform: scale(1.1);
+}
+
+
+/* --- Popular Locations Card Styling --- */
+
+.location-card {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border-radius: 25px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Dark gradient at bottom for text readability */
+.location-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    z-index: 1;
+}
+
+.loc-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.loc-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.loc-badge {
+    background: #fff;
+    color: #000;
+    padding: 4px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* --- DESKTOP GRID LAYOUT (992px+) --- */
+@media (min-width: 992px) {
+    .locations-grid-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(3, 260px) !important;
+        gap: 20px !important;
+        transform: none !important; /* Cancel Swiper logic */
+    }
+
+    .locations-grid-wrapper .swiper-slide {
+        margin-right: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* 1. Sofia: Spans 2 columns */
+    .loc-sofia { grid-column: span 2; }
+
+    /* 2. Plovdiv: Spans 2 rows (Extra Tall) */
+    .loc-plovdiv { 
+        grid-row: span 2; 
+        grid-column: 3 / 4; 
+    }
+
+    
+    /* Bottom Wide Cards */
+    .loc-pleven { grid-column: span 2; }
+    .loc-veliko { grid-column: span 2; }
+
+    /* Hover effect */
+    .location-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+}
+
+/* --- MOBILE & TABLET SLIDER --- */
+@media (max-width: 991px) {
+    .locations-swiper {
+        padding-bottom: 50px !important;
+    }
+    /* .swiper-slide {
+        height: 400px; 
+    } */
+     .location-card{
+        min-height: 350px !important;
+    }
+    .btn-outline-white{
+        border: 2px solid var(--border-white) !important;
+    }
+}
+
+.locations-swiper .swiper-pagination{
+    bottom : 0px !important
+}
+
+.locations-swiper .swiper-pagination-bullet{
+    background: var(--primary-maroon) !important;
+    bottom : 0px !important
+}
+
+.locations-swiper .swiper-pagination-bullet.swiper-pagination-bullet-active{
+    background: var(--primary-maroon-light) !important;
+}
+/* --- Vendor CTA Banner Styling --- */
+
+.cta-banner-wrapper {
+    position: relative;
+    background: #460114; /* Base Dark Maroon */
+    border-radius: 30px; /* Screenshot jaisa rounded corner */
+    min-height: 500px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Background Diagonal Decoration */
+.cta-bg-shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    /* Screenshot wali diagonal goldish color */
+    background: linear-gradient(110deg, #460114 45%, #d97706 45.1%, #d97706 60%, #460114 60.1%);
+    opacity: 0.8;
+    z-index: -1;
+}
+
+/* Extra overlay for texture */
+.cta-banner-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Subtle texture */
+    opacity: 0.1;
+    z-index: -1;
+}
+
+.cta-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.2;
+}
+
+.cta-title span {
+    font-weight: 400;
+}
+
+.cta-subtitle {
+    font-size: 1rem;
+    max-width: 550px;
+}
+
+/* Model Image Styling */
+.model-img-container {
+    position: absolute;
+    bottom: 0px; /* Thoda bahar nikalta hua */
+    right: 0;
+    width: 100%;
+    height: 100%; /* Container se badi image */
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.model-img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(-20px 0 30px rgba(0,0,0,0.3)); /* Premium Shadow */
+}
+
+/* --- BUTTONS --- */
+.btn-outline-white {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-white:hover {
+    background: #fff;
+    color: #460114;
+}
+
+/* --- RESPONSIVENESS --- */
+
+@media (max-width: 991px) {
+    .cta-banner-wrapper {
+        text-align: center;
+        padding: 40px 0;
+    }
+    
+    .cta-bg-shape {
+        width: 100%;
+        background: #460114; /* Simple maroon on mobile */
+    }
+
+    .cta-subtitle {
+        margin: 0 auto 2rem auto;
+    }
+
+    .d-flex {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .cta-title {
+        font-size: 1.8rem;
+    }
+    .cta-banner-wrapper {
+        border-radius: 20px;
+        margin: 0 10px;
+    }
+}
+
+/* --- Footer Styling --- */
+.bg-dark-eventix {
+    background-color: #080808 !important; /* Pure Dark Background */
+}
+
+.footer-logo {
+    /* max-height: 45px; */
+    height: 100%;
+}
+
+.footer-tagline {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-heading {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+/* Footer Links */
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--primary-maroon-light); /* Maroon hover */
+    padding-left: 5px;
+}
+
+/* Social Icons (Exactly like Screenshot) */
+.social-icon-box {
+    width: 42px;
+    height: 42px;
+    background: var(--primary-maroon); /* Deep Maroon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px; /* Slightly rounded corners */
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon-box:hover {
+    background: var(--primary-maroon-light);
+    transform: translateY(-5px);
+}
+
+/* Footer Bottom Area */
+.copyright-text {
+    line-height: 1.8;
+}
+
+.footer-bottom-links a {
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-maroon-light) !important;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+@media (max-width: 991px) {
+    .footer-section {
+        text-align: left;
+    }
+}
+
+@media (max-width: 767px) {
+    .footer-heading {
+        margin-top: 10px;
+    }
+    .footer-bottom-links {
+        flex-direction: column;
+        gap: 15px !important;
+    }
+    .footer-section {
+        padding-bottom: 30px;
     }
 }
