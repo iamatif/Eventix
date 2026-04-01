@@ -854,8 +854,8 @@ select option {
 
 .occasion-card:hover .occ-icon,
 .occasion-card.active .occ-icon {
-    background: #460114;
-    color: #fff;
+    background: white;
+    /* color: #fff; */
 }
 
 /* Title Styling */
